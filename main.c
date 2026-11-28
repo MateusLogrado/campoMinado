@@ -40,12 +40,12 @@ int main(){
           if(fgets(input, sizeof(input), stdin) != NULL){
               input[strcspn(input, "\n")] = '\0';
               inputAscertain(input, &x, &y, &d);
-              if(!gameStart){
-                  fieldFill(Sx, Sy, campoAlt, x, y);
-                  gameStart = true;
-              }
           }
-          fieldModify(x, y, d, Sx, Sy, campo);
+          if(!gameStart){
+              fieldFill(Sx, Sy, campoAlt, x, y);
+              gameStart = true;
+          }
+          // fieldModify(x, y, d, Sx, Sy, campo);
           
           
         }else{
@@ -63,6 +63,7 @@ int main(){
                     system("clear");
                     inGame = true;
                     gameStart = false;
+                    clearEnter();
                     break;
                 case 2:
                     system("clear");
