@@ -18,9 +18,9 @@ int main(){
     const int Sx = 9;
     const int Sy = 9;
     bool gameStart = false;
-    int campo[Sx][Sy];
-    int campoAlt[Sx][Sy];
-    field(Sx, Sy, campo);
+    int campo[Sy][Sx];
+    int campoAlt[Sy][Sx];
+    field(Sy, Sx, campo);
     
     char input[20];
     int x = 0;
@@ -36,16 +36,16 @@ int main(){
 
         if(inGame){
 
-          drawField(Sx, Sy, campo);
+          drawField(Sy, Sx, campo);
           if(fgets(input, sizeof(input), stdin) != NULL){
               input[strcspn(input, "\n")] = '\0';
               inputAscertain(input, &x, &y, &d);
           }
           if(!gameStart){
-              fieldFill(Sx, Sy, campoAlt, x, y);
+              fieldFill(Sy, Sx, campoAlt, x, y);
               gameStart = true;
           }
-          // fieldModify(x, y, d, Sx, Sy, campo);
+          fieldModify(x, y, d, Sx, Sy, campo);
           
           
         }else{

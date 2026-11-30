@@ -2,10 +2,10 @@
 #include <stdlib.h>
 #include "../include/logic.h"
 
-void field(int Sx, int Sy, int arr[Sx][Sy]){
+void field(int Sx, int Sy, int arr[Sy][Sx]){
     for(int i = 0; i < Sx; i++){
         for(int j = 0; j < Sy; j++){
-            arr[i][j] = 10;
+            arr[j][i] = 10;
         }
     }
 }
@@ -24,13 +24,13 @@ void inputAscertain(char input[20], int *x, int *y, char *d){
             if(cont == 1){
 
                 while(input[i] >= '0' && input[i] <= '9'){
-                    *x = *x * 10 + (input[i] - '0');
+                    *x = *x * 10 + (input[i] - '0') - 1;
                     i++;
                 }
                 cont++;
             }else if(cont == 2){
                 while(input[i] >= '0' && input[i] <= '9'){
-                    *y = *y * 10 + (input[i] - '0');
+                    *y = *y * 10 + (input[i] - '0') - 1;
                     i++;
                 }
                 cont++;
@@ -42,20 +42,20 @@ void inputAscertain(char input[20], int *x, int *y, char *d){
     }
 }
 
-void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sx][Sy]) {
+void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx]) {
     if (x < 0 || x >= Sx || y < 0 || y >= Sy) {
         return;
     }
 
     if (d == 'b') {
-        field[x][y] = 11;
+        field[y][x] = 11;
     } else if (d == 'd') {
-        field[x][y] = 0;
+        field[y][x] = 0;
     } else {
         // Tratamento de erro humano pro futuro
     }
 }
-void fieldFill(int Sx, int Sy, int fieldAlt[Sx][Sy], int x, int y){
+void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y){
     int bombsPlaced = 0;
     const int MAXINGBOMB = 25;
     while(bombsPlaced < MAXINGBOMB){
@@ -63,18 +63,18 @@ void fieldFill(int Sx, int Sy, int fieldAlt[Sx][Sy], int x, int y){
             for(int j = 0; j < Sy; j++){
                 if(bombsPlaced == MAXINGBOMB){
                 // ele so vai ignorar    
-                }else if( fieldAlt[i][j] == -1 ){
+                }else if( fieldAlt[j][i] == -1 ){
                 // ele so vai ignorar   
-                }else if (i == x && j == y) {
-                    fieldAlt[i][j] = 0; // posição inicial segura
-                    printf(" %d ", fieldAlt[i][j]);
+                }else if (i == y && j == x) {
+                    fieldAlt[j][i] = 0; // posição inicial segura
+                    printf(" %d ", fieldAlt[j][i]);
                 } else if ((rand() % 100) < 15) { // ~15% de chance de bomba
-                    fieldAlt[i][j] = -1;
+                    fieldAlt[j][i] = -1;
                     bombsPlaced++;
-                    printf(" %d ", fieldAlt[i][j]);
+                    printf(" %d ", fieldAlt[j][i]);
                 } else {
-                    fieldAlt[i][j] = 0;
-                    printf(" %d ", fieldAlt[i][j]);
+                    fieldAlt[j][i] = 0;
+                    printf(" %d ", fieldAlt[j][i]);
                 }
             }
             printf("\n");
@@ -83,7 +83,7 @@ void fieldFill(int Sx, int Sy, int fieldAlt[Sx][Sy], int x, int y){
     // para debug
     for(int i = 0; i< Sx; i++){
         for(int j = 0; j < Sy; j++){
-            printf(" %d ", fieldAlt[i][j]);
+            printf(" %d ", fieldAlt[j][i]);
         }
         printf("\n");
     }

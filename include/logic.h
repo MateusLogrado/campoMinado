@@ -1,12 +1,12 @@
 #ifndef LOGIC_H
 #define LOGIC_H
 
-void field(int Sx, int Sy, int arr[Sx][Sy]);
+void field(int Sx, int Sy, int arr[Sy][Sx]);
 
-void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sx][Sy]);
+void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx]);
 
 void inputAscertain(char input[20], int *x, int *y, char *d);
 
-void fieldFill(int Sx, int Sy, int fieldAlt[Sx][Sy], int x, int y);
+void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y);
 
 #endif
