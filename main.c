@@ -45,10 +45,15 @@ int main(){
               fieldFill(Sy, Sx, campoAlt, x, y);
               gameStart = true;
           }
-          fieldModify(x, y, d, Sx, Sy, campo);
-          
-          
-        }else{
+          fieldModify(x, y, d, Sx, Sy, campo, campoAlt, &inGame);
+          if(!inGame){
+            printf("Infelizmente você perdeu! \n");
+            printf("Pressione Enter para continuar...");
+            getchar();
+          }
+
+        } else {
+          system("clear");
             printf("============================\n");
             printf("||      Campo Minado      ||\n");
             printf("============================\n");

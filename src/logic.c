@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "../include/logic.h"
@@ -42,7 +43,7 @@ void inputAscertain(char input[20], int *x, int *y, char *d){
     }
 }
 
-void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx]) {
+void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fieldAlt[Sy][Sx], bool *inGame) {
     if (x < 0 || x >= Sx || y < 0 || y >= Sy) {
         return;
     }
@@ -50,7 +51,11 @@ void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx]) {
     if (d == 'b') {
         field[y][x] = 11;
     } else if (d == 'd') {
-        field[y][x] = 0;
+      if (fieldAlt[y][x] == -1) {
+        *inGame = false;
+      }else{
+	field[y][x] = 0;
+      }
     } else {
         // Tratamento de erro humano pro futuro
     }
