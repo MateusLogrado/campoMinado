@@ -30,22 +30,36 @@ int main(){
     bool prog = true;
     bool inGame = false;
     int resp = 0;
-    
+
+    int bombMaxing = 25;
+    int bVer = 0;
+    int bFal = 0;
     
     while(prog){
 
         if(inGame){
 
           drawField(Sy, Sx, campo);
+
           if(fgets(input, sizeof(input), stdin) != NULL){
               input[strcspn(input, "\n")] = '\0';
               inputAscertain(input, &x, &y, &d);
           }
+
           if(!gameStart){
               fieldFill(Sy, Sx, campoAlt, x, y);
               gameStart = true;
-          }
+          }          
+
           fieldModify(x, y, d, Sx, Sy, campo, campoAlt, &inGame);
+
+          if (bVer == bombMaxing && bFal == 0){
+            inGame = false;
+            printf("Parebens, você venceu o jogo");
+            printf("Pressione Enter para continuar...");
+            getchar();
+          }            
+          
           if(!inGame){
             printf("Infelizmente você perdeu! \n");
             printf("Pressione Enter para continuar...");
