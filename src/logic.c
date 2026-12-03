@@ -44,6 +44,10 @@ void inputAscertain(char input[20], int *x, int *y, char *d){
 }
 
 void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fieldAlt[Sy][Sx], bool *inGame) {
+
+  int arrX[] = { -1, 0, 1, -1, 1, -1, 0, 1 };
+  int arrY[] = { -1, -1, -1, 0, 0, 1, 1, 1 };
+  
     if (x < 0 || x >= Sx || y < 0 || y >= Sy) {
         return;
     }
@@ -54,7 +58,19 @@ void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fi
       if (fieldAlt[y][x] == -1) {
         *inGame = false;
       }else{
-	field[y][x] = 0;
+        int countBomb = 0;
+        for (int i = 0; i < 8; i++){
+          int nx = x + arrX[i];
+          int ny = y + arrY[i];
+
+          if ((nx < 8 && nx > -1) && (ny < 8 && ny > -1)) {
+
+            if (fieldAlt[ny][nx] == -1) {
+              countBomb++;
+	    }
+          }
+        }
+        field[y][x] = countBomb;
       }
     } else {
         // Tratamento de erro humano pro futuro
