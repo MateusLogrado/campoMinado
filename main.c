@@ -51,19 +51,18 @@ int main(){
               gameStart = true;
           }          
 
-          fieldModify(x, y, d, Sx, Sy, campo, campoAlt, &inGame);
-
+          fieldModify(x, y, d, Sx, Sy, campo, campoAlt, &inGame);          
           if (bVer == bombMaxing && bFal == 0){
             inGame = false;
             printf("Parebens, você venceu o jogo");
             printf("Pressione Enter para continuar...");
-            getchar();
+            clearEnter();
           }            
           
           if(!inGame){
             printf("Infelizmente você perdeu! \n");
             printf("Pressione Enter para continuar...");
-            getchar();
+            clearEnter();
           }
 
         } else {

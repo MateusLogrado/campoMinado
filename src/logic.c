@@ -3,6 +3,14 @@
 #include <stdlib.h>
 #include "../include/logic.h"
 
+static void limpeza(int Sy, int Sx, int arr[Sy][Sx]) {
+  for (int i = 0; i < Sy; i++) {
+    for (int j = 0; j < Sx; j++) {
+      arr[j][i] = 0;
+    }
+  }
+}
+
 void field(int Sx, int Sy, int arr[Sy][Sx]){
     for(int i = 0; i < Sx; i++){
         for(int j = 0; j < Sy; j++){
@@ -76,7 +84,8 @@ void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fi
         // Tratamento de erro humano pro futuro
     }
 }
-void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y){
+void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y) {
+    limpeza(Sy, Sx, fieldAlt);
     int bombsPlaced = 0;
     const int MAXINGBOMB = 25;
     while(bombsPlaced < MAXINGBOMB){
@@ -109,3 +118,5 @@ void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y){
         printf("\n");
     }
 }
+
+
