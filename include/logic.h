@@ -1,7 +1,13 @@
 #ifndef LOGIC_H
 #define LOGIC_H
 
-void field(int Sx, int Sy, int arr[Sy][Sx]);
+typedef struct{
+  int **field;
+  int Sy;
+  int Sx;
+} Field;
+
+void fieldCreate(Field *campo, int Sy, int Sx);
 
 void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fieldAlt[Sy][Sx], bool *inGame);
 

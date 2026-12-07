@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "../include/logic.h"
@@ -11,12 +12,33 @@ static void limpeza(int Sy, int Sx, int arr[Sy][Sx]) {
   }
 }
 
-void field(int Sx, int Sy, int arr[Sy][Sx]){
-    for(int i = 0; i < Sx; i++){
-        for(int j = 0; j < Sy; j++){
-            arr[j][i] = 10;
-        }
+void fieldCreate(Field *campo, int Sy, int Sx) {
+  if(!campo || campo->Sy <= 0 || campo->Sx <= 0 ){
+  }
+  campo->Sx = Sx;
+  campo->Sy = Sy;
+
+  campo->field = malloc((size_t)campo->Sy * sizeof(int *));
+  if (!campo->field) {
+    return;
+  }
+
+  for (int y = 0; y < campo->Sy; y++) {
+    campo->field[y] = malloc((size_t)campo->Sx * sizeof(int));
+    if (!campo->field[y]) {
+      for (int k = 0; k < y; k++) {
+        free(campo->field[k]);
+      }
+      free(campo->field);
+      campo->field = NULL;
+      return;
     }
+
+    for(int x = 0; x < campo->Sx; x++){
+      campo->field[y][x] = 10;
+    }
+  }
+  
 }
 
 void inputAscertain(char input[20], int *x, int *y, char *d){
