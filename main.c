@@ -18,9 +18,9 @@ int main(){
     const int Sx = 9;
     const int Sy = 9;
     bool gameStart = false;
-    int campo[Sy][Sx];
-    int campoAlt[Sy][Sx];
-    field(Sy, Sx, campo);
+    Field campoAlt;
+    Field campo;
+    fieldCreate(&campo, Sy, Sx);
     
     char input[20];
     int x = 0;
@@ -39,7 +39,7 @@ int main(){
 
         if(inGame){
 
-          drawField(Sy, Sx, campo);
+          drawField(Sy, Sx, campo.field);
 
           if(fgets(input, sizeof(input), stdin) != NULL){
               input[strcspn(input, "\n")] = '\0';

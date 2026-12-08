@@ -1,15 +1,15 @@
 #include <stdio.h>
 #include "../include/draw.h"
 
-void drawField(int Sx, int Sy, int arr[Sy][Sx]){
+void drawField(int Sx, int Sy, int **field){
     // system("clear");
     for(int i = 0; i < Sy; i++){
         for(int j = 0; j < Sx; j++){
-            if(arr[j][i] == 10){
+            if(field[j][i] == 10){
                 printf(" # ");
-            } else if(arr[j][i] == 0) {
+            } else if(field[j][i] == 0) {
               printf(" X ");
-            } else if (arr[j][i] == 11) {
+            } else if (field[j][i] == 11) {
               printf(" B ");
 	    }
         }
