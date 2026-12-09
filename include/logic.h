@@ -9,7 +9,7 @@ typedef struct{
 
 void fieldCreate(Field *campo, int Sy, int Sx);
 
-void fieldModify(int x, int y, char d, int Sx, int Sy, int field[Sy][Sx], int fieldAlt[Sy][Sx], bool *inGame);
+void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGame);
 
 void inputAscertain(char input[20], int *x, int *y, char *d);
 
