@@ -4,12 +4,15 @@
 #include <stdlib.h>
 #include "../include/logic.h"
 
-static void limpeza(int Sy, int Sx, int arr[Sy][Sx]) {
-  for (int i = 0; i < Sy; i++) {
-    for (int j = 0; j < Sx; j++) {
-      arr[j][i] = 0;
-    }
+static void limpeza(Field *campoAlt) {
+  if (!campoAlt->field || !campoAlt)
+    return;
+  for (int i = 0; i < campoAlt->Sy; i++) {
+    free(campoAlt->field[i]);
+    campoAlt->field[i] = NULL;
   }
+  free(campoAlt->field);
+  campoAlt->field = NULL;
 }
 
 void fieldCreate(Field *campo, int Sy, int Sx) {
@@ -73,8 +76,7 @@ void inputAscertain(char input[20], int *x, int *y, char *d){
     }
 }
 
-void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGame) {
-
+void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGame) {    
   int arrX[] = { -1, 0, 1, -1, 1, -1, 0, 1 };
   int arrY[] = { -1, -1, -1, 0, 0, 1, 1, 1 };
   
@@ -106,8 +108,8 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
         // Tratamento de erro humano pro futuro
     }
 }
-void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y) {
-    limpeza(Sy, Sx, fieldAlt);
+void fieldFill(Field *campoAlt, int x, int y) {
+    limpeza(campoAlt);
     int bombsPlaced = 0;
     const int MAXINGBOMB = 25;
     while(bombsPlaced < MAXINGBOMB){

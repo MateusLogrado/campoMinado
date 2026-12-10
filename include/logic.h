@@ -13,6 +13,6 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
 
 void inputAscertain(char input[20], int *x, int *y, char *d);
 
-void fieldFill(int Sx, int Sy, int fieldAlt[Sy][Sx], int x, int y);
+void fieldFill(Field *campoAlt, int x, int y);
 
 #endif

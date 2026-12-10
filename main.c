@@ -51,7 +51,7 @@ int main(){
               gameStart = true;
           }          
 
-          fieldModify(x, y, d, Sx, Sy, campo, campoAlt, &inGame);          
+          fieldModify(x, y, d, &campo, &campoAlt, &inGame);          
           if (bVer == bombMaxing && bFal == 0){
             inGame = false;
             printf("Parebens, você venceu o jogo");
