@@ -4,18 +4,19 @@
 #include <stdlib.h>
 #include "../include/logic.h"
 
-static void limpeza(Field *campoAlt) {
-  if (!campoAlt->field || !campoAlt)
+static void limpeza(Field *campo) {
+  if (!campo->field || !campo)
     return;
-  for (int i = 0; i < campoAlt->Sy; i++) {
-    free(campoAlt->field[i]);
-    campoAlt->field[i] = NULL;
+  for (int i = 0; i < campo->Sy; i++) {
+    free(campo->field[i]);
+    campo->field[i] = NULL;
   }
-  free(campoAlt->field);
-  campoAlt->field = NULL;
+  free(campo->field);
+  campo->field = NULL;
 }
 
 void fieldCreate(Field *campo, int Sy, int Sx) {
+  limpeza(campo);
   if(!campo || campo->Sy <= 0 || campo->Sx <= 0 ){
   }
   campo->Sx = Sx;
@@ -95,7 +96,7 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
           int nx = x + arrX[i];
           int ny = y + arrY[i];
 
-          if ((nx < 8 && nx > -1) && (ny < 8 && ny > -1)) {
+          if (nx >= 0 && nx < campo->Sx && ny >= 0 && ny < campo->Sy) {
 
             if (campoAlt->field[ny][nx] == -1) {
               countBomb++;
@@ -109,7 +110,6 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
     }
 }
 void fieldFill(Field *campoAlt, int x, int y) {
-    limpeza(campoAlt);
     int bombsPlaced = 0;
     const int MAXINGBOMB = 25;
     while(bombsPlaced < MAXINGBOMB){

@@ -20,12 +20,11 @@ int main(){
     bool gameStart = false;
     Field campoAlt;
     Field campo;
-    fieldCreate(&campo, Sy, Sx);
     
     char input[20];
     int x = 0;
     int y = 0;
-    char d;
+    char d = 0;
     
     bool prog = true;
     bool inGame = false;
@@ -41,13 +40,15 @@ int main(){
 
           drawField(Sy, Sx, campo.field);
 
-          if(fgets(input, sizeof(input), stdin) != NULL){
-              input[strcspn(input, "\n")] = '\0';
-              inputAscertain(input, &x, &y, &d);
-          }
+          if (fgets(input, sizeof input, stdin) == NULL)
+            break;
+          input[strcspn(input, "\n")] = '\0';
 
+	  inputAscertain(input, &x, &y, &d);
+	  fprintf(stderr, "x=%d, y=%d, d=%d", x, y, d);
+          
           if(!gameStart){
-              fieldFill(Sy, Sx, campoAlt, x, y);
+              fieldFill(&campoAlt, x, y);
               gameStart = true;
           }          
 
@@ -79,8 +80,12 @@ int main(){
             switch(resp) {
                 case 1:
                     system("clear");
+                    fieldCreate(&campo, Sy, Sx);
+                    fieldCreate(&campoAlt, Sy, Sx);
                     inGame = true;
                     gameStart = false;
+                    bVer = 0;
+                    bFal = 0;
                     clearEnter();
                     break;
                 case 2:
