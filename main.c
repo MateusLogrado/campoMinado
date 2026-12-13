@@ -45,8 +45,7 @@ int main(){
           input[strcspn(input, "\n")] = '\0';
 
 	  inputAscertain(input, &x, &y, &d);
-	  fprintf(stderr, "x=%d, y=%d, d=%d", x, y, d);
-          
+	           
           if(!gameStart){
               fieldFill(&campoAlt, x, y);
               gameStart = true;

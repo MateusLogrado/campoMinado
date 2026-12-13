@@ -86,8 +86,12 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
     }
 
     if (d == 'b') {
-        campo->field[y][x] = 11;
+        if (campo->field[y][x] == 10)
+            campo->field[y][x] = 11;
+        else if(campo->field[y][x] == 11) campo->field[y][x] = 10;
     } else if (d == 'd') {
+      if(campo->field[y][x] != 10) return;
+       
       if (campoAlt->field[y][x] == -1) {
         *inGame = false;
       }else{
@@ -104,11 +108,19 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
           }
         }
         campo->field[y][x] = countBomb;
+        if (countBomb == 0) {
+          for(int i = 0; i < 8; i++){
+	    fieldModify(x+ arrX[i], y + arrY[i], 'd', campo, campoAlt, inGame);
+          }
+	}
       }
     } else {
         // Tratamento de erro humano pro futuro
     }
 }
+
+
+
 void fieldFill(Field *campoAlt, int x, int y) {
     int bombsPlaced = 0;
     const int MAXINGBOMB = 25;
