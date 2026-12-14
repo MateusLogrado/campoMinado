@@ -119,40 +119,39 @@ void fieldModify(int x, int y, char d, Field *campo, Field *campoAlt, bool *inGa
     }
 }
 
-
-
 void fieldFill(Field *campoAlt, int x, int y) {
-    int bombsPlaced = 0;
-    const int MAXINGBOMB = 25;
-    while(bombsPlaced < MAXINGBOMB){
-        for(int i = 0; i< campoAlt->Sx; i++){
-            for(int j = 0; j < campoAlt->Sy; j++){
-                if(bombsPlaced == MAXINGBOMB){
-                // ele so vai ignorar    
-                }else if( campoAlt->field[j][i] == -1 ){
-                // ele so vai ignorar   
-                }else if (i == y && j == x) {
-                    campoAlt->field[j][i] = 0; // posição inicial segura
-                    printf(" %d ", campoAlt->field[j][i]);
-                } else if ((rand() % 100) < 15) { // ~15% de chance de bomba
-                    campoAlt->field[j][i] = -1;
-                    bombsPlaced++;
-                    printf(" %d ", campoAlt->field[j][i]);
-                } else {
-                    campoAlt->field[j][i] = 0;
-                    printf(" %d ", campoAlt->field[j][i]);
-                }
-            }
-            printf("\n");
-        }
-    }
-    // para debug
+  int bombsPlaced = 0;
+  const int MAXINGBOMB = 25;
+  while(bombsPlaced < MAXINGBOMB){
     for(int i = 0; i< campoAlt->Sx; i++){
-        for(int j = 0; j < campoAlt->Sy; j++){
-            printf(" %d ", campoAlt->field[j][i]);
+      for (int j = 0; j < campoAlt->Sy; j++) {
+	
+        if(bombsPlaced == MAXINGBOMB){
+          // ele so vai ignorar    
+        }else if( campoAlt->field[j][i] == -1 ){
+          // ele so vai ignorar   
+        }else if (abs(i - x) <= 1 && abs(j - y) <= 1) {
+          campoAlt->field[j][i] = 0; // posição inicial segura
+          printf(" %d ", campoAlt->field[j][i]);
+        } else if ((rand() % 100) < 15) { // ~15% de chance de bomba
+          campoAlt->field[j][i] = -1;
+          bombsPlaced++;
+          printf(" %d ", campoAlt->field[j][i]);
+        } else {
+          campoAlt->field[j][i] = 0;
+          printf(" %d ", campoAlt->field[j][i]);
         }
-        printf("\n");
+      }
+      printf("\n");
     }
+  }
+  // para debug
+  for(int i = 0; i< campoAlt->Sx; i++){
+    for(int j = 0; j < campoAlt->Sy; j++){
+      printf(" %d ", campoAlt->field[j][i]);
+    }
+    printf("\n");
+  }
 }
 
 
